@@ -1,10 +1,11 @@
 package main
 
 import (
-	"fmt"
+	"bufio"
 	"os"
 )
-func main(){
+
+func main() {
 	// f , err := os.Open("example.txt")
 	// if err != nil {
 	// 	panic(err)
@@ -28,11 +29,39 @@ func main(){
 	// fmt.Println(d , string(buf))
 	// defer f1.Close()
 	// defer f.Close()
-	
-	// simple and easy way to read file content
-	f , err := os.ReadFile("example.txt")
+
+	// // simple and easy way to read file content
+	// f , err := os.ReadFile("example.txt")
+	// if err != nil {
+	// 	panic(err)
+	// }
+	// fmt.Println(string(f))
+	// f, err := os.Create("example1.txt")
+	// if err != nil {
+	// 	panic(err)
+	// }
+	// f.WriteString("Hi go")
+	// bytes := []byte("Hi go from bharat")
+	// f.Write(bytes)
+	// f.Close()
+	sourceFile, err := os.Open("example.txt")
 	if err != nil {
 		panic(err)
 	}
-	fmt.Println(string(f))
+	defer sourceFile.Close()
+	destFile, err := os.Create("example1.txt")
+	if err != nil {
+		panic(err)
+	}
+	defer destFile.Close()
+	reader := bufio.NewReader(sourceFile)
+	writer := bufio.NewWriter(destFile)
+	for {
+		b, err := reader.ReadByte()
+		if err != nil {
+			break
+		}
+		writer.WriteByte(b)
+	}
+	writer.Flush()
 }
